@@ -5,6 +5,9 @@ from backend.models.mock_db import db
 
 venues_bp = Blueprint('venues', __name__)
 
+from datetime import timezone as _tz, timedelta as _td
+MANILA = _tz(_td(hours=8))
+
 # ---------------------------------------------------------------------------
 #  Digital Booking Sheet Routes (Admin Pen-and-Paper Replacement)
 # ---------------------------------------------------------------------------
@@ -13,7 +16,7 @@ venues_bp = Blueprint('venues', __name__)
 @login_required
 def booking_sheet_view():
     from datetime import datetime
-    today_str = datetime.now().strftime("%Y-%m-%d")
+    today_str = datetime.now(MANILA).strftime("%Y-%m-%d")
     selected_date = request.args.get('date', today_str)
 
     sheet_data = db.get_booking_sheet_matrix(selected_date)
@@ -32,7 +35,7 @@ def booking_sheet_view():
 @login_required
 def get_booking_matrix():
     from datetime import datetime
-    today_str = datetime.now().strftime("%Y-%m-%d")
+    today_str = datetime.now(MANILA).strftime("%Y-%m-%d")
     date = request.args.get('date', today_str)
     sheet_data = db.get_booking_sheet_matrix(date)
     return jsonify({"success": True, **sheet_data})
@@ -42,7 +45,7 @@ def get_booking_matrix():
 @login_required
 def get_booking_grid():
     from datetime import datetime
-    today_str = datetime.now().strftime("%Y-%m-%d")
+    today_str = datetime.now(MANILA).strftime("%Y-%m-%d")
     date = request.args.get('date', today_str)
     court = request.args.get('court', 'Court 1')
     grid = db.get_booking_sheet_grid(date, court)
