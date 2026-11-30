@@ -1543,10 +1543,11 @@ class DatabaseManager:
     # DIGITAL BOOKING SHEET & CONFIRMED BOOKINGS
     # --------------------------------------------------------------------------
     def get_booking_sheet_matrix(self, date):
+        _courts = self.courts
         norm_target_date = normalize_date_str(date)
         matrix = {}
         for slot in BOOKING_TIME_SLOTS:
-            matrix[slot] = {court: {"status": "vacant"} for court in self.courts}
+            matrix[slot] = {court: {"status": "vacant"} for court in _courts}
 
         try:
             # 1. Load Confirmed Bookings for this date
@@ -1555,7 +1556,7 @@ class DatabaseManager:
                 if normalize_date_str(b.date) != norm_target_date:
                     continue
                 c_clean = b.court_no.split(" (")[0].strip() if "(" in (b.court_no or "") else (b.court_no or "").strip()
-                if c_clean in self.courts:
+                if c_clean in _courts:
                     # Parse duration in hours
                     dur_hours = 1
                     if b.duration:
@@ -1599,13 +1600,13 @@ class DatabaseManager:
                 # Determine which courts are used
                 used_courts = []
                 c_base = s.court_no.split(" (")[0].strip() if "(" in (s.court_no or "") else (s.court_no or "").strip()
-                if c_base in self.courts:
+                if c_base in _courts:
                     used_courts.append(c_base)
 
                 if s.court_count and s.court_count > 1:
-                    for i in range(1, min(s.court_count + 1, len(self.courts) + 1)):
+                    for i in range(1, min(s.court_count + 1, len(_courts) + 1)):
                         c_name = f"Court {i}"
-                        if c_name not in used_courts and c_name in self.courts:
+                        if c_name not in used_courts and c_name in _courts:
                             used_courts.append(c_name)
 
                 # Determine time range in minutes
@@ -1640,7 +1641,7 @@ class DatabaseManager:
         return {
             "date": date,
             "time_slots": BOOKING_TIME_SLOTS,
-            "courts": self.courts,
+            "courts": _courts,
             "matrix": matrix
         }
 
