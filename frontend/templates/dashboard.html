@@ -133,52 +133,7 @@
             </svg>
           </button>
 
-          <!-- Action 2: Block Court Slot -->
-          <button type="button" onclick="triggerQuickAction('block_slot')"
-            class="w-full flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 text-left transition-all group">
-            <div class="flex items-center space-x-3">
-              <div
-                class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-                  </path>
-                </svg>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-slate-900">Block Court Slot</p>
-                <p class="text-[11px] text-slate-500">Flag slot for emergency maintenance</p>
-              </div>
-            </div>
-            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition-colors" fill="none"
-              stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </button>
 
-          <!-- Action 3: Issue Alert / Warning -->
-          <button type="button"
-            onclick="const reason = prompt('Enter alert message to broadcast:'); if(reason) triggerQuickAction('issue_warning', {reason});"
-            class="w-full flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-rose-500 hover:bg-rose-50/50 text-left transition-all group">
-            <div class="flex items-center space-x-3">
-              <div
-                class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 01-6 0v-1m6 0H9">
-                  </path>
-                </svg>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-slate-900">Issue Alert / Warning</p>
-                <p class="text-[11px] text-slate-500">Broadcast global system notification</p>
-              </div>
-            </div>
-            <svg class="w-4 h-4 text-slate-400 group-hover:text-rose-600 transition-colors" fill="none"
-              stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </button>
         </div>
       </div>
 

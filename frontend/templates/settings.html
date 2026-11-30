@@ -200,9 +200,6 @@
         <h3 class="text-base font-bold text-slate-900">Administrative System Audit Logs</h3>
         <p class="text-xs text-slate-500">Immutable historical record of all administrator actions, parameters, and overrides</p>
       </div>
-      <button onclick="alert('Exporting Audit Log as CSV...')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">
-        Export Audit CSV
-      </button>
     </div>
 
     <div class="overflow-x-auto">
@@ -212,7 +209,6 @@
             <th class="py-3 px-4">Timestamp</th>
             <th class="py-3 px-4">Administrator</th>
             <th class="py-3 px-4">Action Performed</th>
-            <th class="py-3 px-4 text-right">IP Address</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -221,7 +217,6 @@
             <td class="py-3.5 px-4 font-mono text-slate-500">{{ log.timestamp }}</td>
             <td class="py-3.5 px-4 font-bold text-slate-900">{{ log.admin }}</td>
             <td class="py-3.5 px-4 text-indigo-700 font-semibold">{{ log.action }}</td>
-            <td class="py-3.5 px-4 text-right font-mono text-slate-400">{{ log.ip }}</td>
           </tr>
           {% endfor %}
         </tbody>

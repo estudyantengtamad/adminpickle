@@ -25,7 +25,7 @@ function showToast(message, type = 'success') {
     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
     </svg>
-    <span class="flex-1">${message}</span>
+    <span class="flex-1">${String(message).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>
   `;
 
   container.appendChild(toast);
@@ -72,27 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-
-// Quick Admin Actions (Executive Dashboard)
-async function triggerQuickAction(actionType, customPayload = {}) {
-  try {
-    let endpoint = `/api/action/${actionType}`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(customPayload)
-    });
-    const data = await res.json();
-    if (data.success) {
-      showToast(data.message, 'success');
-    } else {
-      showToast(data.message || 'Action failed.', 'danger');
-    }
-  } catch (err) {
-    console.error(err);
-    showToast('Network error triggering admin action.', 'danger');
-  }
-}
 
 // User Profile Inspector Selection & Filter Logic
 function selectPlayer(playerJson) {
